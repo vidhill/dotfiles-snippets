@@ -70,15 +70,18 @@ NEW_DIR_PATH="$DIRNAME/$BASE"
 
 mkdir -p "$NEW_DIR_PATH"
 
+NEW_FILE_NAME="$NEW_DIR_PATH/index$EXTENSION"
+
 if git rev-parse --git-dir >/dev/null 2>&1; then
+	# we are in a git repository
 	if git ls-files -o -X .gitignore | grep -q "$1"; then
 		# echo "File '$1' is not under version control"
-		mv "$1" "$NEW_DIR_PATH/index$EXTENSION"
+		mv "$1" "$NEW_FILE_NAME"
 	else
-		echo "File '$1' is under version control, using 'git mv'"
-		git mv "$1" "$NEW_DIR_PATH/index$EXTENSION"
+		# echo "File '$1' is under version control, using 'git mv'"
+		git mv "$1" "$NEW_FILE_NAME"
 	fi
-	# git repo!
 else
-	mv "$1" "$NEW_DIR_PATH/index$EXTENSION"
+	# not in a git repo
+	mv "$1" "$NEW_FILE_NAME"
 fi
