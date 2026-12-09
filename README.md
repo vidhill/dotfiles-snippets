@@ -2,20 +2,24 @@
 
 Just a space to store my Dotfiles and some snippets
 
-## Cheatsheets
+-   [Cheatsheets](notes-cheatsheets/README.md)
 
--   [Docker](notes-cheatsheets/docker.md)
--   [Git](notes-cheatsheets/git.md)
--   [Networking](notes-cheatsheets/networking.md)
--   [Command line](notes-cheatsheets/command_line.md)
--   [Kubernetes - kubectl](notes-cheatsheets/kubernetes.md)
+## Formatting
 
-#### Use `shfmt` to format all bash scriptsi
+### Format all
 
 Run
 
 ```bash
-$ make lint-bash-scripts
+$ make format-bash-scripts
+```
+
+#### Format bash scripts
+
+Run
+
+```bash
+$ make format-bash-scripts
 ```
 
 Install tool
@@ -24,7 +28,7 @@ Install tool
 $ brew install shfmt
 ```
 
-#### Use prettier to prettify all markdown files
+#### Format markdown files
 
 ```bash
 $ make format-md
