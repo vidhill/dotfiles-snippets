@@ -1,8 +1,21 @@
 #!/bin/bash
 
 # mac style copy and paste
-alias pbcopy='xclip -selection clipboard'
-alias pbpaste='xclip -selection clipboard -o'
+# pbcopy/pbpaste are built in on macOS, only alias them (to xclip) if they are missing
+if ! command -v pbcopy >/dev/null 2>&1; then
+	if command -v xclip >/dev/null 2>&1; then
+		alias pbcopy='xclip -selection clipboard'
+	else
+		alias pbcopy='echo "xclip is not installed, install xclip to use pbcopy"'
+	fi
+fi
+if ! command -v pbpaste >/dev/null 2>&1; then
+	if command -v xclip >/dev/null 2>&1; then
+		alias pbpaste='xclip -selection clipboard -o'
+	else
+		alias pbpaste='echo "xclip is not installed, install xclip to use pbpaste"'
+	fi
+fi
 
 # props jessfraz
 # Detect which `ls` flavor is in use
@@ -13,8 +26,13 @@ else # OS X `ls`
 fi
 
 alias c="clear"
-alias ll='ls -alF ${colorflag}'
-alias la='ls -A ${colorflag}'
+if command -v exa >/dev/null 2>&1; then
+	alias ll='exa     --icons'
+	alias la='exa -la --icons'
+else
+	alias ll='ls -alF ${colorflag}'
+	alias la='ls -A ${colorflag}'
+fi
 alias l='ls -CF ${colorflag}'
 
 alias cat=ccat # coloured cat  https://github.com/jingweno/ccat
@@ -28,10 +46,17 @@ alias gap="git add -p"
 alias gcm="git commit -S -m"
 alias gp="git push"
 alias gca="git commit --amend"
-
-# delete remote branch
 alias gbrd="git push --no-verify origin -d"
 alias gpod="git push --no-verify origin -d"
 
-# select/fuzzy find branch to switch to
+alias glm="git ls-files -m"
 alias gbs="git branch | fzf | xargs git checkout"
+
+if ! command -v fzf >/dev/null 2>&1; then
+	alias fzfcd='echo "fzf is not installed, please install fzf to use fzfcd"'
+elif ! command -v fd >/dev/null 2>&1; then
+	alias fzfcd='echo "fd is not installed, please install fd to use fzfcd"'
+else
+	alias fzfcd='cd "$(fd . --type dir --exclude node_modules | fzf)"'
+fi
+alias cdbook='cd "$(cat ~/.my_cd_bookmarks | fzf)"'
