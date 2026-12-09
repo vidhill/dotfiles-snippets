@@ -24,9 +24,15 @@ setup-aspell: check-aspell create-local-bin
 	cp git-hooks/.dict.en.pws ~/.config/git/.dict.en.pws
 	@make install-aspell-helper-script
 	
-lint-bash-scripts:
+install-bash-scripts: create-local-bin
+	cp bash/*.sh ~/bin/
+	for f in bash/*.sh; do chmod +x ~/bin/$$(basename $$f); done
+
+format-bash-scripts:
 	shfmt -l -w bash/*.sh
 
 format-md:
 	npx prettier -w .
+
+format: format-bash-scripts format-md
 
