@@ -35,7 +35,10 @@ else
 fi
 alias l='ls -CF ${colorflag}'
 
-alias cat=ccat # coloured cat  https://github.com/jingweno/ccat
+if command -v ccat >/dev/null 2>&1; then
+	# coloured cat  https://github.com/jingweno/ccat
+	alias cat=ccat
+fi
 
 # git shortcuts
 alias gb="git checkout -b"
@@ -43,14 +46,24 @@ alias gs="git status"
 alias ga="git add"
 alias gap="git add -p"
 
-alias gcm="git commit -S -m"
+if [ "$(git config --get commit.gpgsign)" = "true" ]; then
+	alias gcm="git commit -S -m"
+else
+	alias gcm="git commit -m"
+fi
+
 alias gp="git push"
 alias gca="git commit --amend"
 alias gbrd="git push --no-verify origin -d"
 alias gpod="git push --no-verify origin -d"
 
 alias glm="git ls-files -m"
-alias gbs="git branch | fzf | xargs git checkout"
+
+if ! command -v fzf >/dev/null 2>&1; then
+	alias gbs='echo "fzf is not installed, please install fzf to use gbs"'
+else
+	alias gbs="git branch | fzf | xargs git checkout"
+fi
 
 if ! command -v fzf >/dev/null 2>&1; then
 	alias fzfcd='echo "fzf is not installed, please install fzf to use fzfcd"'
