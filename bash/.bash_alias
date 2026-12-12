@@ -82,8 +82,6 @@ function gbs {
 	git branch -v --sort=-committerdate | fzf | awk '{print $1}' | xargs git checkout
 }
 
-alias glm="git ls-files -m"
-
 if ! command -v fzf >/dev/null 2>&1; then
 	alias gbs='echo "fzf is not installed, please install to use gbs"'
 else
@@ -98,3 +96,7 @@ else
 	alias fzfcd='cd "$(fd . --type dir --exclude node_modules | fzf)"'
 fi
 alias cdbook='cd "$(cat ~/.my_cd_bookmarks | fzf)"'
+
+if command -v OpenSCAD &>/dev/null; then
+	alias openscad='OpenSCAD'
+fi
