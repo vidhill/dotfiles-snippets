@@ -1,35 +1,35 @@
-#!/bin/bash
+#!/usr/bin/env bash
 
 # custom mkdir and cd into it
 mkd() {
-   mkdir -p -- "$1" &&
-      cd -P -- "$1" || exit
+	mkdir -p -- "$1" &&
+		cd -P -- "$1" || exit
 }
 
 # modified version of answer: https://softwarerecs.stackexchange.com/a/50273
 highlight() {
-   grep --color -E "$1|$"
+	grep --color -E "$1|$"
 }
 
 # clone then cd into folder in one command
 gitclone() {
-   git clone "$1" && cd "$(basename "$_" .git)" || exit
+	git clone "$1" && cd "$(basename "$_" .git)" || exit
 }
 
 # add autocomplete for kubectl (if it is installed)
 # shellcheck source=/dev/null
 if type kubectl &>/dev/null; then
-   source <(kubectl completion bash) # setup autocomplete in bash
+	source <(kubectl completion bash) # setup autocomplete in bash
 fi
 
 # shellcheck source=/dev/null
-if [ -f "$HOME/.kube-propmt" ]; then
-   source "$HOME/kube-prompt.sh"
+if [ -f "$HOME/.local/bin/kube-prompt.sh" ]; then
+	source "$HOME/.local/bin/kube-prompt.sh"
 fi
 
 # shellcheck source=/dev/null
 if type lima &>/dev/null; then
-   source <(lima nerdctl completion bash)
+	source <(lima nerdctl completion bash)
 fi
 
 # Alias definitions.
@@ -39,12 +39,12 @@ fi
 
 # shellcheck source=/dev/null
 if [ -f "$HOME/.bash_alias" ]; then
-   . "$HOME/.bash_alias"
+	. "$HOME/.bash_alias"
 fi
 
 # shellcheck source=/dev/null
 if [ -f "$HOME/.bash_prompt" ]; then
-   . "$HOME/.bash_prompt"
+	. "$HOME/.bash_prompt"
 fi
 
 # Better version of ctrl - r history search https://github.com/dvorka/hstr
