@@ -1,3 +1,5 @@
+#!/usr/bin/env bash
+
 # Auto-generated
 # hstr --show-bash-configuration
 #
