@@ -23,8 +23,8 @@ if type kubectl &>/dev/null; then
 fi
 
 # shellcheck source=/dev/null
-if [ -f ~/.kube-propmt ]; then
-   source ~/kube-prompt.sh
+if [ -f "$HOME/.kube-propmt" ]; then
+   source "$HOME/kube-prompt.sh"
 fi
 
 # shellcheck source=/dev/null
@@ -38,13 +38,13 @@ fi
 # See /usr/share/doc/bash-doc/examples in the bash-doc package.
 
 # shellcheck source=/dev/null
-if [ -f ~/.bash_alias ]; then
-   . ~/.bash_alias
+if [ -f "$HOME/.bash_alias" ]; then
+   . "$HOME/.bash_alias"
 fi
 
 # shellcheck source=/dev/null
-if [ -f ~/.bash_prompt ]; then
-   . ~/.bash_prompt
+if [ -f "$HOME/.bash_prompt" ]; then
+   . "$HOME/.bash_prompt"
 fi
 
 # Better version of ctrl - r history search https://github.com/dvorka/hstr
