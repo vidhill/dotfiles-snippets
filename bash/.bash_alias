@@ -100,8 +100,3 @@ alias cdbook='cd "$(cat ~/.my_cd_bookmarks | fzf)"'
 if command -v OpenSCAD &>/dev/null; then
 	alias openscad='OpenSCAD'
 fi
-
-if command -v hstr &>/dev/null; then
-	# hh to be alias for hstr
-	alias hh=hstr
-fi
