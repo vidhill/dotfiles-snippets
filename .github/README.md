@@ -6,12 +6,21 @@ Just a space to store my Dotfiles and some snippets
 
 ## Formatting
 
+Formatting tooling lives in `.config/dotfiles-tooling/` so it doesn't clutter `$HOME` when checked out by yadm.
+Run make from the repo root (`~` under yadm), using `GIT=yadm` for the markdown target:
+
+```bash
+$ alias dmake='make -C ~ -f .config/dotfiles-tooling/Makefile'
+```
+
+Install node deps once: `npm install --prefix ~/.config/dotfiles-tooling`
+
 ### Format all
 
 Run
 
 ```bash
-$ make format-bash-scripts
+$ dmake format
 ```
 
 #### Format bash scripts
@@ -19,7 +28,7 @@ $ make format-bash-scripts
 Run
 
 ```bash
-$ make format-bash-scripts
+$ dmake format-bash-scripts
 ```
 
 Install tool
@@ -31,7 +40,7 @@ $ brew install shfmt
 #### Format markdown files
 
 ```bash
-$ make format-md
+$ dmake GIT=yadm format-md
 ```
 
 ### Set up spell check pre-commit hook
