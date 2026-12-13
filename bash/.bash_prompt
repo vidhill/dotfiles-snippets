@@ -16,10 +16,7 @@ prompt_git() {
     local branchName=""
 
     # check if the current directory is in a git repository
-    if [ $(
-        git rev-parse --is-inside-work-tree &>/dev/null
-        printf "%s" $?
-    ) == 0 ]; then
+    if git rev-parse --is-inside-work-tree &>/dev/null; then
 
         # check if the current directory is in .git before running git checks
         if [ "$(git rev-parse --is-inside-git-dir 2>/dev/null)" == "false" ]; then
@@ -28,12 +25,12 @@ prompt_git() {
             git update-index --really-refresh -q &>/dev/null
 
             # check for uncommitted changes in the index
-            if ! $(git diff --quiet --ignore-submodules --cached); then
+            if ! git diff --quiet --ignore-submodules --cached; then
                 s="$s+"
             fi
 
             # check for unstaged changes
-            if ! $(git diff-files --quiet --ignore-submodules --); then
+            if ! git diff-files --quiet --ignore-submodules --; then
                 s="$s!"
             fi
 
@@ -43,7 +40,7 @@ prompt_git() {
             fi
 
             # check for stashed files
-            if $(git rev-parse --verify refs/stash &>/dev/null); then
+            if git rev-parse --verify refs/stash &>/dev/null; then
                 s="$s$"
             fi
 
