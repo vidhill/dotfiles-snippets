@@ -21,11 +21,11 @@ if command -v pyenv >/dev/null 2>&1; then
 fi
 
 # manually set npm global install to a local folder
-export PATH=~/.npm-global/bin:$PATH
+export PATH="$HOME/.npm-global/bin:$PATH"
 # pnpm global bin directory
 export PATH="$HOME/.local/bin:$PATH"
-export PATH=~/go/bin:$PATH
-export PATH=~/bin:$PATH
+export PATH="$HOME/go/bin:$PATH"
+export PATH="$HOME/bin:$PATH"
 
 # shellcheck source=/dev/null
 if [[ -f "$HOME/.bashrc" ]]; then
