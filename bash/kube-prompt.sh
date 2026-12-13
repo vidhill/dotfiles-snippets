@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 
 # credit: https://pracucci.com/display-the-current-kubelet-context-in-the-bash-prompt.html
 
