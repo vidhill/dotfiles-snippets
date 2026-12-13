@@ -38,20 +38,24 @@ $ make format-md
 
 #### Prerequisites
 
-Copy over custom dictionary
+The custom dictionary is tracked at `.config/git/.dict.en.pws` (placed at `~/.config/git/.dict.en.pws` by yadm).
+
+The helper script `aspell-add-word.sh` lives in `.local/bin` (managed by yadm, make sure `~/.local/bin` is on your `PATH`).
+
+#### Enable hook
+
+From the root of the repo you want the spell check in:
 
 ```bash
-$ cp git-hooks/.dict.en.pws ~/.config/git/.dict.en.pws
+$ setup-commit-msg-spell-hook.sh
 ```
 
-Copy helper script into local `bin` folder
+This symlinks `~/.local/bin/commit-msg-spell-check.sh` to `.git/hooks/commit-msg`.
+
+#### Aspell sample usage
 
 ```bash
-chmod +x git-hooks/aspell-add-word.sh; cp git-hooks/aspell-add-word.sh ~/bin/aspell-add-word.sh
+$ echo "Colour, my func cats, dogs, center, centre, gray, grey" | aspell --personal=$HOME/.config/git/.dict.en.pws list
 ```
 
-#### Copy hook
-
-```bash
-$ chmod +x git-hooks/commit-msg-spell-check.sh; cp git-hooks/commit-msg-spell-check.sh .git/hooks/commit-msg
-```
+See: https://phrye.com/tools/git-spell-check/
