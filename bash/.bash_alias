@@ -95,7 +95,7 @@ elif ! command -v fd >/dev/null 2>&1; then
 else
 	alias fzfcd='cd "$(fd . --type dir --exclude node_modules | fzf)"'
 fi
-alias cdbook='cd "$(cat ~/.my_cd_bookmarks | fzf)"'
+alias cdbook='cd "$(cat "$HOME/.my_cd_bookmarks" | fzf)"'
 
 if command -v OpenSCAD &>/dev/null; then
 	alias openscad='OpenSCAD'
