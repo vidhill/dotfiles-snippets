@@ -2,7 +2,7 @@
 
 Just a space to store my Dotfiles and some snippets
 
--   [Cheatsheets](notes-cheatsheets/README.md)
+-   [Cheatsheets](.local/share/notes-cheatsheets/README.md)
 
 ## Formatting
 
