@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 
 # mac style copy and paste
 # pbcopy/pbpaste are built in on macOS, only alias them (to xclip) if they are missing
@@ -35,7 +35,10 @@ else
 fi
 alias l='ls -CF ${colorflag}'
 
-alias cat=ccat # coloured cat  https://github.com/jingweno/ccat
+if command -v ccat >/dev/null 2>&1; then
+	# coloured cat  https://github.com/jingweno/ccat
+	alias cat=ccat
+fi
 
 # git shortcuts
 alias gb="git checkout -b"
@@ -43,20 +46,57 @@ alias gs="git status"
 alias ga="git add"
 alias gap="git add -p"
 
-alias gcm="git commit -S -m"
+if [ "$(git config --get commit.gpgsign)" = "true" ]; then
+	alias gcm="git commit -S -m"
+else
+	alias gcm="git commit -m"
+fi
+
 alias gp="git push"
 alias gca="git commit --amend"
 alias gbrd="git push --no-verify origin -d"
 alias gpod="git push --no-verify origin -d"
 
-alias glm="git ls-files -m"
-alias gbs="git branch | fzf | xargs git checkout"
+alias gla="git ls-files --others --exclude-standard"
+alias glm="git ls-files --modified"
 
 if ! command -v fzf >/dev/null 2>&1; then
-	alias fzfcd='echo "fzf is not installed, please install fzf to use fzfcd"'
+	alias glma='echo "fzf is not installed, please install to use glma"'
+else
+	alias glma="glm | fzf | xargs -o git add -p"
+fi
+
+if ! command -v fzf >/dev/null 2>&1; then
+	alias glmdiff='echo "fzf is not installed, please install to use glmdiff"'
+else
+	alias glmdiff="glm | fzf | xargs -o git diff"
+fi
+
+if ! command -v gh &>/dev/null; then
+	alias ghuser='echo "gh cli is not installed, please install to use ghuser"'
+else
+	alias ghuser="gh api user -q .login"
+fi
+
+function gbs {
+	git branch -v --sort=-committerdate | fzf | awk '{print $1}' | xargs git checkout
+}
+
+if ! command -v fzf >/dev/null 2>&1; then
+	alias gbs='echo "fzf is not installed, please install to use gbs"'
+else
+	alias gbs="git branch | fzf | xargs git checkout"
+fi
+
+if ! command -v fzf >/dev/null 2>&1; then
+	alias fzfcd='echo "fzf is not installed, please install to use fzfcd"'
 elif ! command -v fd >/dev/null 2>&1; then
 	alias fzfcd='echo "fd is not installed, please install fd to use fzfcd"'
 else
 	alias fzfcd='cd "$(fd . --type dir --exclude node_modules | fzf)"'
 fi
-alias cdbook='cd "$(cat ~/.my_cd_bookmarks | fzf)"'
+alias cdbook='cd "$(cat "$HOME/.my_cd_bookmarks" | fzf)"'
+
+if command -v OpenSCAD &>/dev/null; then
+	alias openscad='OpenSCAD'
+fi
