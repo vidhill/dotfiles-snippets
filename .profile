@@ -27,6 +27,10 @@ export PATH="$HOME/.local/bin:$PATH"
 export PATH="$HOME/go/bin:$PATH"
 export PATH="$HOME/bin:$PATH"
 
+if [[ -f "$HOME/.bashrc" ]]; then
+	export PATH="/Applications/OpenSCAD.app/Contents/MacOS/:$PATH"
+fi
+
 # shellcheck source=/dev/null
 if [[ -f "$HOME/.bashrc" ]]; then
 	source "$HOME/.bashrc"
